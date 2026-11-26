@@ -98,7 +98,10 @@ export async function authorizeWithLoopback(
       grantedScopes: (tokens.scope ?? "").split(" ").filter(Boolean),
     };
   } finally {
+    // ブラウザは完了画面を受け取った後も keep-alive の接続を開いたままにする。
+    // close() だけだとその接続が切れるまで待ち続け、CLI が終了しないため、残った接続も切る
     server.close();
+    server.closeAllConnections();
   }
 }
 
@@ -111,11 +114,11 @@ function waitForAuthorizationCode(server: http.Server, expectedState: string, ti
     server.on("request", (req, res) => {
       const url = new URL(req.url ?? "/", "http://127.0.0.1");
       if (url.pathname !== "/") {
-        res.writeHead(404).end();
+        res.writeHead(404, { Connection: "close" }).end();
         return;
       }
       const finish = (status: number, message: string, outcome: () => void) => {
-        res.writeHead(status, { "Content-Type": "text/html; charset=utf-8" }).end(CALLBACK_HTML(message));
+        res.writeHead(status, { "Content-Type": "text/html; charset=utf-8", Connection: "close" }).end(CALLBACK_HTML(message));
         clearTimeout(timer);
         outcome();
       };
