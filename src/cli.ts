@@ -85,12 +85,16 @@ oauth
     out("  5. Create an OAuth client ID of type 'Desktop app'");
     out("  6. Paste the client ID and secret below");
     out();
-    const clientId = opts.clientId ?? (await ask("Client ID: "));
-    const clientSecret = process.env[ENV.oauthClientSecret] ?? (await askHidden("Client secret (hidden): "));
-    if (!clientId || !clientSecret) throw new UserFacingError("Client ID and secret are both required.");
-    if (!clientId.endsWith(".apps.googleusercontent.com")) {
-      out("[warn] The client ID usually ends with '.apps.googleusercontent.com'. Double-check it.");
+    const clientId = (opts.clientId ?? process.env[ENV.oauthClientId] ?? (await ask("Client ID: "))).trim();
+    // シークレットより先に ID を検証する(誤った ID のために、シークレットの入力をさせない)。
+    // 誤った ID を保存すると、account add でブラウザに Google のエラーが出るまで気づけないため、ここで止める
+    if (!/^[\w-]+\.apps\.googleusercontent\.com$/.test(clientId)) {
+      throw new UserFacingError(
+        `The client ID must look like '123456789-abc.apps.googleusercontent.com' (got '${clientId}'). Nothing was saved.`,
+      );
     }
+    const clientSecret = (process.env[ENV.oauthClientSecret] ?? (await askHidden("Client secret (hidden): "))).trim();
+    if (!clientSecret) throw new UserFacingError("Client secret is required.");
     store.setOAuthClient(DEFAULT_OAUTH_CLIENT_ID, clientId, clientSecret);
     out(`Saved OAuth client '${DEFAULT_OAUTH_CLIENT_ID}'. Next: ${CLI_NAME} account add <alias>`);
   });

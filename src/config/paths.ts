@@ -12,6 +12,7 @@ export const ENV = {
   keyFile: `${ENV_PREFIX}_KEY_FILE`,
   dataDir: `${ENV_PREFIX}_DATA_DIR`,
   /** `oauth setup` を非対話で実行するとき用。シークレットをコマンド引数に書くとシェル履歴に残るため環境変数で渡す */
+  oauthClientId: `${ENV_PREFIX}_OAUTH_CLIENT_ID`,
   oauthClientSecret: `${ENV_PREFIX}_OAUTH_CLIENT_SECRET`,
   /** HTTP モード(Claude.ai 用)の公開 URL。例: https://mcp.example.com */
   publicUrl: `${ENV_PREFIX}_PUBLIC_URL`,
