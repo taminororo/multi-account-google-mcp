@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+
+# 秘密情報(念のため)。実データは既定でリポジトリ外(~/.config, ~/.local/share)に置かれる
+.env
+.env.*
+*.key
+store.json
+http-auth.json
+client_secret*.json
+credentials*.json
+
+# Claude Code のローカル設定
+.claude/settings.local.json
