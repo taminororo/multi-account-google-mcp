@@ -57,6 +57,7 @@ mymcp connect claude-code
 | `account add ALIAS` | アカウントを追加する。`--description` `--group` `--read-only` `--gmail-filters` |
 | `account list` | アカウントの一覧と状態(ACTIVE / EXPIRED / REVOKED) |
 | `account edit ALIAS` | 説明・グループ・権限を変える。`--permission gmail=write drive=read` など |
+| `account check` | 各アカウントのトークンが使えるかを Google に確かめ、失効していれば EXPIRED にする(失効があると終了コード 2) |
 | `account reauth ALIAS` | 期限切れのアカウントを再認可する |
 | `account remove ALIAS` | Google 側でトークンを取り消してから削除する |
 | `config show` / `config set KEY VALUE` | `default-account` / `concurrency` / `timeout-ms` |

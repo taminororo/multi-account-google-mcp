@@ -13,6 +13,7 @@ import {
   type OAuthClientCredentials,
 } from "./providers/google/oauth.js";
 import { GoogleClientFactory } from "./providers/google/clients.js";
+import { classifyError } from "./routing/classifyError.js";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import {
@@ -259,6 +260,40 @@ account
         description: a.description ?? "",
       })),
     );
+  });
+
+account
+  .command("check")
+  .description("Verify each account's refresh token with Google and mark expired ones (exit code 2 if any expired)")
+  .action(async () => {
+    // status が EXPIRED になるのは、ツールの呼び出しで invalid_grant を受けたときだけ。
+    // 使っていないアカウントの失効は一覧に出ないので、ここで実際にアクセストークンを取得して確かめる
+    const accounts = store.listAccounts();
+    const timeoutMs = store.settings().perAccountTimeoutMs;
+    const factory = new GoogleClientFactory(store);
+    const results = await Promise.all(
+      accounts.map(async (a) => {
+        try {
+          await Promise.race([
+            factory.authFor(a).getAccessToken(),
+            new Promise((_, reject) => setTimeout(() => reject(new Error(`Timed out after ${timeoutMs} ms`)), timeoutMs).unref()),
+          ]);
+          if (a.status !== "active") store.setAccountStatus(a.alias, "active");
+          return { alias: a.alias, result: "OK" };
+        } catch (err) {
+          const c = classifyError(err);
+          if (c.accountStatus) {
+            store.setAccountStatus(a.alias, c.accountStatus);
+            return { alias: a.alias, result: c.accountStatus.toUpperCase(), detail: `run: ${CLI_NAME} account reauth ${a.alias}` };
+          }
+          // ネットワーク障害などは失効と区別する(status は変えない)
+          return { alias: a.alias, result: "ERROR", detail: c.message };
+        }
+      }),
+    );
+    for (const r of results) out(`${r.result.padEnd(8)} ${r.alias}${r.detail ? `  (${r.detail})` : ""}`);
+    if (results.some((r) => r.result === "EXPIRED" || r.result === "REVOKED")) process.exitCode = 2;
+    else if (results.some((r) => r.result === "ERROR")) process.exitCode = 1;
   });
 
 account
