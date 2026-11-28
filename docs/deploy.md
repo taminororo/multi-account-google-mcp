@@ -298,7 +298,7 @@ curl -s https://mcp.example.com/.well-known/oauth-authorization-server
 
 Claude.ai のコールバック URL は `https://claude.ai/api/mcp/auth_callback` で、将来 `claude.com` に移る可能性があると案内されている。このサーバーは既定で両方のオリジンを許可している。ほかのクライアントを許可したい場合は、環境変数 `MAGM_HTTP_ALLOWED_REDIRECT_ORIGINS` にオリジンをカンマ区切りで指定する(ループバック `http://127.0.0.1` などは常に許可)。
 
-## セキュリティ上の注意(design.md 8章)
+## セキュリティ上の注意
 
 - このサーバーは、登録した全 Google アカウントのトークンの保管庫になる。Composio が侵入されたのと同じことが起こりうる前提で運用する
 - **鍵と store.json を同じ場所に置かない・一緒にバックアップしない**

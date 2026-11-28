@@ -3,12 +3,12 @@
 複数のGoogleアカウント(Gmail・Drive・Calendar)を、1つのMCPコネクタから操作できるセルフホスト型MCPサーバー。
 OAuthトークンは第三者サービス(Composio等)に預けず、自分の手元で暗号化して管理する。
 
-詳細設計・背景・調査結果は `docs/design.md` を参照。設計判断に迷ったら、まずそこを読むこと。
+詳細設計・背景・調査結果は `docs/private/design.md` を参照。設計判断に迷ったら、まずそこを読むこと。
 
 ## 現在のステップ
 
 **ロードマップのステップ1〜4のコードは実装済み。次は実アカウントでの動作確認**(`docs/verification.md`)。
-メンテナーが手で行う作業(Google Cloud の設定から公開まで)は `docs/next-steps.md` にまとめてある。結果を伝えられたら、そこのチェックと design.md 14章を更新する。
+メンテナーが手で行う作業(Google Cloud の設定から公開まで)は `docs/private/next-steps.md` にまとめてある。結果を伝えられたら、そこのチェックと design.md 14章を更新する。
 
 - [x] ステップ1: 雛形、暗号化ストア、CLI、`list_accounts` / `gmail_search_threads` / `gmail_get_thread`、`"all"` とグループ
 - [x] ステップ2: Gmail の書き込み系とアカウント単位の権限、Gmail フィルタ
@@ -19,7 +19,7 @@ OAuthトークンは第三者サービス(Composio等)に預けず、自分の�
 - [ ] ステップ5: OSS公開(GitHub リポジトリ作成、npm 公開、README の画像・動画)
 - ステップ6(Slack・Notion)は保留のまま
 
-詳細は `docs/design.md` の16章(ステップ1の決定)と17章(ステップ2〜4の決定)。
+詳細は `docs/private/design.md` の16章(ステップ1の決定)と17章(ステップ2〜4の決定)。
 
 ## よく使うコマンド
 
@@ -36,7 +36,7 @@ OAuthトークンは第三者サービス(Composio等)に預けず、自分の�
 - `zod`: ツール引数と設定ファイルのスキーマ
 - `p-limit`: 複数アカウントへの並列実行の同時数制御
 - テスト: `vitest`(Google APIはモックする)
-- 保管: 暗号化JSON(決定済み。理由は `docs/design.md` 16章)
+- 保管: 暗号化JSON(決定済み。理由は `docs/private/design.md` 16章)
 - CLI: `commander`
 - HTTP: `express`(MCP SDK の認可ルーターと Streamable HTTP トランスポートを使う)
 
@@ -48,7 +48,7 @@ OAuthトークンは第三者サービス(Composio等)に預けず、自分の�
 - **書き込み系ツール(送信・返信・転送・削除・共有など)では `account` の省略を許さない。** `"all"` やグループ指定も不可
 - **複数アカウントの結果には、必ず各項目に `account`(エイリアス)を付ける**
 - 1アカウントの失敗で全体を失敗させない。成功分と `errors` を分けて返す
-- ツール名・引数は、Claude標準のGmail/Driveコネクタに揃える(`docs/design.md` のツール一覧)
+- ツール名・引数は、Claude標準のGmail/Driveコネクタに揃える(`docs/private/design.md` のツール一覧)
 
 ## 検討済みで採用しない案(再提案しないこと)
 

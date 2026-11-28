@@ -15,3 +15,6 @@ credentials*.json
 
 # Claude Code のローカル設定
 .claude/settings.local.json
+
+# 公開しない手元の文書(設計メモ・メンテナー向け手順)
+docs/private/

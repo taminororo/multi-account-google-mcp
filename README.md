@@ -8,7 +8,7 @@ OAuth トークンは第三者のサービスに預けず、手元で AES-256-GC
 - 書き込み系(送信・返信・共有・削除など)は、アカウントの明示指定が必須
 - Claude Code(stdio)と Claude.ai のカスタムコネクタ(Streamable HTTP + MCP 認可)の両方に対応
 
-> 開発中。実際の Google アカウントでの動作確認手順は [docs/verification.md](docs/verification.md)、設計は [docs/design.md](docs/design.md)、
+> 開発中。実際の Google アカウントでの動作確認手順は [docs/verification.md](docs/verification.md)、
 > Claude.ai 向けの公開手順は [docs/deploy.md](docs/deploy.md)、セキュリティ方針は [SECURITY.md](SECURITY.md)。
 
 ## 必要なもの
